@@ -1,0 +1,53 @@
+#!name=Locket Free @lamvdd (hoangbaoneee)
+#!desc=Locket Gold + 90 Khung PTB + 53 Filter AI + Thu Vien 45s + 4 GIF + Tuyet Roi (Pages 0-Req Scripts)
+
+[General]
+ipv6 = false
+bypass-system = true
+dns-server = 1.1.1.1, 8.8.8.8, 1.0.0.1, 8.8.4.4
+udp-policy-not-supported-behaviour = DIRECT
+always-real-ip = *.local, *.lan, time.apple.com, *.pool.ntp.org, captive.apple.com, *.msftconnecttest.com, *.msftncsi.com, *.turn.apple.com, *.stun.services.mozilla.com, stun.*, stun.*.*, *.stun.playstation.net, *.srv.nintendo.net, xbox.*.microsoft.com, *.xboxlive.com, *.battlenet.com
+skip-proxy = 127.0.0.1, localhost, *.local, *.lan, *.internal, *.home.arpa, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, 17.0.0.0/8, fe80::/10, fc00::/7, captive.apple.com, sequoia.apple.com, seed-sequoia.siri.apple.com, *.ls.apple.com, *.push.apple.com, *.ess.apple.com, detectportal.firefox.com, connectivitycheck.gstatic.com, clients3.google.com, www.msftconnecttest.com, www.msftncsi.com
+tun-excluded-routes = 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 239.255.255.250/32, 255.255.255.255/32, ::1/128, fc00::/7, fe80::/10, ff00::/8
+
+[Host]
+api.revenuecat.com = server:1.1.1.1
+api.rc-backup.com = server:1.1.1.1
+api.locketcamera.com = server:1.1.1.1
+firebaseremoteconfig.googleapis.com = server:1.1.1.1
+firebaseremoteconfigrealtime.googleapis.com = server:1.1.1.1
+locketlamvdd.shop = server:1.1.1.1
+locket-free-pub.pages.dev = server:1.1.1.1
+locket-cdn-lamvdd.pages.dev = server:1.1.1.1
+locketfree4.trongdat781.workers.dev = server:1.1.1.1
+
+[Rule]
+DOMAIN,locketfree4.trongdat781.workers.dev,DIRECT
+DOMAIN,locketlamvdd.shop,DIRECT
+DOMAIN,79-182-10-15.sslip.io,DIRECT
+DOMAIN,locket-free-pub.pages.dev,DIRECT
+DOMAIN,locket-cdn-lamvdd.pages.dev,DIRECT
+DOMAIN,firebasestorage.googleapis.com,DIRECT
+DOMAIN,api.locketcamera.com,DIRECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+FINAL,DIRECT
+
+[URL Rewrite]
+^https?:\/\/.*\.locketcamera\.com\/generateFilteredImage(\?.*)?$ https://locketfree4.trongdat781.workers.dev/generateFilteredImage?token=28922d23308fcac3dec4848b9bc581dbbb33&v=1&cv=15 307
+^https?:\/\/.*\.locketcamera\.com\/v1\/generateFilteredImage(\?.*)?$ https://locketfree4.trongdat781.workers.dev/generateFilteredImage?token=28922d23308fcac3dec4848b9bc581dbbb33&v=1&cv=15 307
+^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/generateFilteredImage(\?.*)?$ https://locketfree4.trongdat781.workers.dev/generateFilteredImage?token=28922d23308fcac3dec4848b9bc581dbbb33&v=1&cv=15 307
+^https?:\/\/.*\.locketcamera\.com\/(v1\/)?generate(Caption|Quote)(\?.*)?$ https://locketfree4.trongdat781.workers.dev/generate$2?token=28922d23308fcac3dec4848b9bc581dbbb33&v=1&cv=15 307
+^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/generate(Caption|Quote)(\?.*)?$ https://locketfree4.trongdat781.workers.dev/generate$2?token=28922d23308fcac3dec4848b9bc581dbbb33&v=1&cv=15 307
+
+[Script]
+Lamvdd_NoETag = type=http-request,pattern=^https?:\/\/(api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts)|firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*:fetch),requires-body=0,timeout=10,script-path=https://locket-free-pub.pages.dev/noetag.js?v=6
+Lamvdd_RCRT = type=http-request,pattern=^https?:\/\/firebaseremoteconfigrealtime\.googleapis\.com\/v1\/projects\/.*:streamFetchInvalidations,requires-body=1,timeout=10,script-path=https://locket-free-pub.pages.dev/rcrt.js?v=6,argument=u=ho…M9g2tp4Qqi8jVta2&cv=15&rb=1798718790201&sig=c62c62af8478cbbc
+Lamvdd_NoOverlay = type=http-request,pattern=^https?:\/\/api\.locketcamera\.com\/getMomentOverlayData,requires-body=0,timeout=5,script-path=https://locket-free-pub.pages.dev/nooverlay.js?v=6
+Lamvdd_Post = type=http-request,pattern=^https?:\/\/api\.locketcamera\.com\/postMomentV2,requires-body=1,timeout=50,script-path=https://locket-free-pub.pages.dev/post.js?v=7,argument=u=ho…&sig=c62c62af8478cbbc&t=28922d23308fcac3dec4848b9bc581dbbb33
+Lamvdd_Gold = type=http-response,pattern=^https?:\/\/(api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts)),requires-body=1,max-size=262144,timeout=20,script-path=https://locket-free-pub.pages.dev/gold.js?v=6,argument=u=ho…M9g2tp4Qqi8jVta2&cv=15&rb=1798718790201&sig=c62c62af8478cbbc
+Lamvdd_Badge = type=http-response,pattern=^https?:\/\/api\.locketcamera\.com\/(fetchUserV2|getAccountInfo),requires-body=1,max-size=262144,timeout=20,script-path=https://locket-free-pub.pages.dev/badge.js?v=6,argument=u=h…M9g2tp4Qqi8jVta2&cv=15&rb=1798718790201&sig=c62c62af8478cbbc
+Lamvdd_RC = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*:fetch,requires-body=1,max-size=2097152,timeout=20,script-path=https://locket-free-pub.pages.dev/rc.js?v=6,argument=u=hoan…M9g2tp4Qqi8jVta2&cv=15&rb=1798718790201&sig=c62c62af8478cbbc
+
+[MITM]
+enable = true
+hostname = api.revenuecat.com, api.rc-backup.com, api.locketcamera.com, firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, us-central1-locket-4252a.cloudfunctions.net
